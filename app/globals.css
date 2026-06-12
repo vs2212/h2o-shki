@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Принудительно светлая тема */
+@custom-variant dark (&:is(.dark *));
+
+/* =========================
+   CSS VARIABLES (THEME)
+========================= */
+
+:root {
+  /* Бренд: синий #0257a7, зелёный #88ae50, розовый #dc8d9c */
+  --background: #edf6ff;
+  --foreground: #0b1b2b;
+
+  --card: #ffffff;
+  --card-foreground: #0b1b2b;
+
+  --primary: #0257a7;
+  --primary-foreground: #ffffff;
+
+  --secondary: #88ae50;
+  --secondary-foreground: #ffffff;
+
+  --accent: #dc8d9c;
+  --accent-foreground: #ffffff;
+
+  --muted: #e3f0fa;
+  --muted-foreground: #4a6278;
+
+  --border: #c8dff2;
+  --input: #dceaf7;
+  --ring: #0257a7;
+
+  --destructive: #ef4444;
+
+  --radius: 1.2rem;
+}
+
+/* Связываем CSS-переменные с утилитами Tailwind v4 */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
+}
+
+/* =========================
+   BASE
+========================= */
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* =========================
+   BACKGROUND EFFECT
+========================= */
+
+body {
+  background:
+    radial-gradient(circle at top, rgba(2, 87, 167, 0.12), transparent 45%),
+    radial-gradient(circle at bottom, rgba(220, 141, 156, 0.10), transparent 45%),
+    radial-gradient(circle at right, rgba(136, 174, 80, 0.08), transparent 40%),
+    var(--background);
+}
+
+/* =========================
+   UTILS
+========================= */
+
+.glass {
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.4);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.btn-soft {
+  border-radius: 999px;
+  padding: 12px 20px;
+  transition: 0.2s;
+}
+
+.btn-soft:hover {
+  transform: translateY(-2px);
+}
+
+@keyframes direction-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.direction-card-enter {
+  animation: direction-card-enter 0.55s ease-out both;
+}
